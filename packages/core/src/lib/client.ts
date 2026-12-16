@@ -91,7 +91,7 @@ type FooterLinks = {
 }
 
 export const footerLinks: FooterLinks = {
-    mechaAgentAppUrl: process.env.MECHA_AGENT_APP_URL as string,
+    mechaAgentAppUrl: MECHA_AGENT_APP_URL,
     madeBy: {
         link: "https://github.com/AbdulrhmanGoni",
         text: "Abdulrhman Goni",
@@ -102,11 +102,11 @@ export const footerLinks: FooterLinks = {
     },
     termsAndConditions: {
         text: "Terms",
-        link: `${process.env.MECHA_AGENT_APP_URL}/terms-and-conditions`,
+        link: `${MECHA_AGENT_APP_URL}/terms-and-conditions`,
     },
     privacyPolicy: {
         text: "Privacy",
-        link: `${process.env.MECHA_AGENT_APP_URL}/privacy`,
+        link: `${MECHA_AGENT_APP_URL}/privacy`,
     },
 }
 

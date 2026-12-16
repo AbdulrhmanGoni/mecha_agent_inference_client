@@ -6,12 +6,22 @@ type RouteHandlerReturn = {
     headers?: Record<string, unknown>;
 }
 
-const MECHA_AGENT_HOST_URL = process.env.MECHA_AGENT_HOST_URL;
+function resolveHost(serverHost?: string): string | null {
+    const host = serverHost || MECHA_AGENT_HOST_URL;
+    return host && host !== "undefined" ? host : null;
+}
+
+const MISSING_HOST_ERROR = "Mecha Agent server host is not configured";
 
 type GetAgentDataHandlerParams = MechaAgentRouteHandlerConfig
 export async function GetAgentData({ apiKey, agentId, serverHost }: GetAgentDataHandlerParams): Promise<RouteHandlerReturn> {
     try {
-        const host = serverHost || MECHA_AGENT_HOST_URL
+        const host = resolveHost(serverHost);
+        if (!host) {
+            console.error(`Error in "agent data" proxy: ${MISSING_HOST_ERROR}. Agent id: "${agentId}"`);
+            return { body: { error: MISSING_HOST_ERROR }, status: 500 };
+        }
+
         const path = `/api/agents${apiKey ? "" : "/public"}/${agentId}`
         const response = await fetch(host + path, {
             headers: {
@@ -42,7 +52,11 @@ type SendPromptHandlerParams = MechaAgentRouteHandlerConfig & {
 }
 export async function SendPrompt({ apiKey, agentId, chatId, prompt, serverHost }: SendPromptHandlerParams): Promise<RouteHandlerReturn> {
     try {
-        const host = serverHost || MECHA_AGENT_HOST_URL
+        const host = resolveHost(serverHost);
+        if (!host) {
+            console.error(`Error in "chat" proxy: ${MISSING_HOST_ERROR}. Agent id: "${agentId}"`);
+            return { body: { error: MISSING_HOST_ERROR }, status: 500 };
+        }
         const path = `/api/chats${apiKey ? "" : "/public"}/${chatId}?agentId=${agentId}`
         const response = await fetch(host + path, {
             method: 'POST',
@@ -78,7 +92,11 @@ type GetChatMessagesHandlerParams = MechaAgentRouteHandlerConfig & {
 }
 export async function GetChatMessages({ apiKey, agentId, chatId, serverHost }: GetChatMessagesHandlerParams): Promise<RouteHandlerReturn> {
     try {
-        const host = serverHost || MECHA_AGENT_HOST_URL
+        const host = resolveHost(serverHost);
+        if (!host) {
+            console.error(`Error in "chat messages" proxy: ${MISSING_HOST_ERROR}. Chat id: ${chatId}`);
+            return { body: { error: MISSING_HOST_ERROR }, status: 500 };
+        }
         const path = `/api/chats${apiKey ? "" : "/public"}/${chatId}?agentId=${agentId}`
         const response = await fetch(host + path, {
             headers: {
