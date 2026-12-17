@@ -1,3 +1,9 @@
+declare module "*.css";
+declare module "*.webp" {
+    const src: string;
+    export default src;
+}
+
 type Agent = import("@mecha_agent_inference_client/core/types").Agent
 type ChatMessage = import("@mecha_agent_inference_client/core/types").ChatMessage
 

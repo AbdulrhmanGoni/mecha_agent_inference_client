@@ -41,9 +41,9 @@
     "./dist/styles.css"
   ],
   "devDependencies": {
-    "@types/node": "^20",
-    "typescript": "5.8.2",
-    "vite": "^6.2.6",
-    "vite-plugin-dts": "^4.5.4"
+    "@types/node": "^24.19.5",
+    "typescript": "6.0.3",
+    "vite": "^8.4.4",
+    "vite-plugin-dts": "^5.1.2"
   }
 }

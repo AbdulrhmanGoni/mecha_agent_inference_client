@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2021",
-    "module": "CommonJS",
-    "moduleResolution": "node",
+    "module": "Node16",
+    "moduleResolution": "Node16",
     "lib": [
       "ES2021"
     ],
@@ -17,7 +17,6 @@
     ]
   },
   "include": [
-    "src",
-    "types.d.ts",
+    "src"
   ]
 }

@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "outDir": "dist",
+    "rootDir": "src",
     "declaration": true,
     "declarationDir": "dist",
     "emitDeclarationOnly": false,
@@ -27,10 +28,7 @@
   },
   "include": [
     "src/**/*.ts",
-    "src/**/*.tsx",
-    "global.d.ts",
-    "next-env.d.ts",
-    ".next/types/**/*.ts"
+    "src/**/*.tsx"
   ],
   "exclude": [
     "node_modules",

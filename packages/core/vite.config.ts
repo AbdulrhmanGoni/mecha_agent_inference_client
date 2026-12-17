@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import dts from 'vite-plugin-dts';
-import path from 'path';
+import path from 'node:path';
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, "./", "");
@@ -15,17 +15,17 @@ export default defineConfig(({ mode }) => {
             cssCodeSplit: false,
             lib: {
                 entry: [
-                    path.resolve(__dirname, 'src/lib/server.ts'),
-                    path.resolve(__dirname, 'src/lib/client.ts'),
+                    path.resolve(import.meta.dirname, 'src/lib/server.ts'),
+                    path.resolve(import.meta.dirname, 'src/lib/client.ts'),
                 ],
                 formats: ['es', 'cjs'],
                 fileName: (format, entry) => `${entry.split("/").at(-1)}/index.${format}.js`,
                 cssFileName: "styles",
             },
-            rollupOptions: {
+            rolldownOptions: {
                 input: {
-                    server: path.resolve(__dirname, 'src/lib/server.ts'),
-                    client: path.resolve(__dirname, 'src/lib/client.ts'),
+                    server: path.resolve(import.meta.dirname, 'src/lib/server.ts'),
+                    client: path.resolve(import.meta.dirname, 'src/lib/client.ts'),
                 },
                 output: {
                     dir: 'dist',
@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
         plugins: [
             dts({
                 entryRoot: 'src/lib',
-                outDir: 'dist/types',
+                outDirs: 'dist/types',
                 copyDtsFiles: true,
             }),
         ],

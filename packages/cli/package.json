@@ -24,7 +24,7 @@
   ],
   "author": "Abdulrhman Goni",
   "devDependencies": {
-    "@types/node": "^20",
-    "typescript": "5.8.2"
+    "@types/node": "^24.19.5",
+    "typescript": "6.0.3"
   }
 }

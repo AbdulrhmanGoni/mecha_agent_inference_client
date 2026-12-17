@@ -2,20 +2,19 @@
   "name": "mecha_agent_inference_client_nextjs-preview",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "next dev",
+    "start": "next start"
   },
   "dependencies": {
     "@mecha_agent_inference_client/nextjs": "workspace:*",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "next": "15.3.2"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "next": "16.5.2"
   },
   "devDependencies": {
-    "typescript": "5.8.2",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "typescript": "6.0.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
   }
 }
