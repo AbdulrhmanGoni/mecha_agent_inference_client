@@ -1,5 +1,14 @@
 # @mecha_agent_inference_client/sveltekit
 
+## 1.5.2
+
+### Patch Changes
+
+- 2edbeb6: Upgrade the toolchain and dependencies for Node 24, Vite 8, SvelteKit 3, and Next.js 16, and add Next.js 16 support to the `nextjs` package's peer dependency range.
+- Updated dependencies [2edbeb6]
+- Updated dependencies [d91b228]
+  - @mecha_agent_inference_client/core@1.5.1
+
 ## 1.5.1
 
 ### Patch Changes
