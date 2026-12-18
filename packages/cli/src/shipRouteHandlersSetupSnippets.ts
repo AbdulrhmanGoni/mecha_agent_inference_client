@@ -9,11 +9,13 @@ const templates = join(__dirname, "..", "templates");
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
-for (const framework of frameworks) {
+const snippetNames = frameworks.flatMap((framework) => framework.snippetNames);
+
+for (const snippetName of snippetNames) {
     for (const extension of ["ts", "js"]) {
         copyFileSync(
-            join(templates, `${framework.name}-route-setup.${extension}`),
-            join(dist, `${framework.name}-route-setup.${extension}`)
+            join(templates, `${snippetName}.${extension}`),
+            join(dist, `${snippetName}.${extension}`)
         );
     }
 }

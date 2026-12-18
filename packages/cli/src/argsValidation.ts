@@ -20,8 +20,14 @@ export function argsValidation(argv: string[]) {
         );
     }
 
+    const options = parseOptions(args)
+
+    if (framework.name !== "sveltekit" && options.sveltekitVersion) {
+        throw '❌ The "--sveltekit-version" option is only supported for the sveltekit framework.'
+    }
+
     return {
         framework,
-        options: parseOptions(args)
+        options
     }
 };
